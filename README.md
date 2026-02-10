@@ -1,22 +1,29 @@
-# Flutter
+# MobDOCTAGAN
+Mobile Gestion Hopital -Patient -Medecin
 
-A modern Flutter-based mobile application utilizing the latest mobile development technologies and tools for building responsive cross-platform applications.
+
+# Flutter Application
+
+A modern Flutter-based mobile application built with best practices for creating responsive, cross-platform experiences on Android and iOS.
 
 ## 📋 Prerequisites
 
-- Flutter SDK (^3.29.2)
-- Dart SDK
-- Android Studio / VS Code with Flutter extensions
-- Android SDK / Xcode (for iOS development)
+* Flutter SDK (^3.29.2)
+* Dart SDK
+* Android Studio or VS Code with Flutter extensions
+* Android SDK (for Android)
+* Xcode (for iOS)
 
 ## 🛠️ Installation
 
 1. Install dependencies:
+
 ```bash
 flutter pub get
 ```
 
 2. Run the application:
+
 ```bash
 flutter run
 ```
@@ -25,29 +32,30 @@ flutter run
 
 ```
 flutter_app/
-├── android/            # Android-specific configuration
-├── ios/                # iOS-specific configuration
+├── android/             # Android-specific configuration
+├── ios/                 # iOS-specific configuration
 ├── lib/
-│   ├── core/           # Core utilities and services
-│   │   └── utils/      # Utility classes
-│   ├── presentation/   # UI screens and widgets
+│   ├── core/            # Core utilities and services
+│   │   └── utils/       # Utility classes
+│   ├── presentation/    # UI screens and widgets
 │   │   └── splash_screen/ # Splash screen implementation
-│   ├── routes/         # Application routing
-│   ├── theme/          # Theme configuration
-│   ├── widgets/        # Reusable UI components
-│   └── main.dart       # Application entry point
-├── assets/             # Static assets (images, fonts, etc.)
-├── pubspec.yaml        # Project dependencies and configuration
-└── README.md           # Project documentation
+│   ├── routes/          # Application routing
+│   ├── theme/           # Theme configuration
+│   ├── widgets/         # Reusable UI components
+│   └── main.dart        # Application entry point
+├── assets/              # Static assets (images, fonts, etc.)
+├── pubspec.yaml         # Dependencies and configuration
+└── README.md            # Project documentation
 ```
 
-## 🧩 Adding Routes
+## 🧩 Routing
 
-To add new routes to the application, update the `lib/routes/app_routes.dart` file:
+To add new routes, update `lib/routes/app_routes.dart`:
 
 ```dart
 import 'package:flutter/material.dart';
 import 'package:package_name/presentation/home_screen/home_screen.dart';
+import 'package:package_name/presentation/splash_screen/splash_screen.dart';
 
 class AppRoutes {
   static const String initial = '/';
@@ -56,57 +64,64 @@ class AppRoutes {
   static Map<String, WidgetBuilder> routes = {
     initial: (context) => const SplashScreen(),
     home: (context) => const HomeScreen(),
-    // Add more routes as needed
-  }
+  };
 }
 ```
 
 ## 🎨 Theming
 
-This project includes a comprehensive theming system with both light and dark themes:
+The application supports light and dark themes with a centralized theme configuration.
 
 ```dart
-// Access the current theme
 ThemeData theme = Theme.of(context);
-
-// Use theme colors
 Color primaryColor = theme.colorScheme.primary;
 ```
 
-The theme configuration includes:
-- Color schemes for light and dark modes
-- Typography styles
-- Button themes
-- Input decoration themes
-- Card and dialog themes
+The theme setup includes:
+
+* Light and dark color schemes
+* Typography styles
+* Button themes
+* Input decoration themes
+* Card and dialog styles
 
 ## 📱 Responsive Design
 
-The app is built with responsive design using the Sizer package:
+Responsive layouts are implemented using the **Sizer** package:
 
 ```dart
-// Example of responsive sizing
 Container(
-  width: 50.w, // 50% of screen width
-  height: 20.h, // 20% of screen height
-  child: Text('Responsive Container'),
+  width: 50.w,   // 50% of screen width
+  height: 20.h,  // 20% of screen height
+  child: const Text('Responsive Container'),
 )
 ```
-## 📦 Deployment
 
-Build the application for production:
+## 📦 Build & Deployment
+
+Build the app for production:
 
 ```bash
-# For Android
+# Android
 flutter build apk --release
 
-# For iOS
+# iOS
 flutter build ios --release
 ```
 
-## 🙏 Acknowledgments
-- Built with [Rocket.new](https://rocket.new)
-- Powered by [Flutter](https://flutter.dev) & [Dart](https://dart.dev)
-- Styled with Material Design
+## ✅ Features
 
-Built with ❤️ on Rocket.new
+* Cross-platform (Android & iOS)
+* Clean architecture
+* Centralized routing
+* Light & dark theme support
+* Responsive UI
+* Reusable widgets
+
+## 📄 License
+
+This project is provided for educational and development purposes. You may adapt it according to your needs.
+
+---
+
+Built with Flutter 
